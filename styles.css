@@ -290,3 +290,42 @@ dialog h3 { font-family: var(--display); font-size: 1.5rem; margin-bottom: 6px; 
 }
 
 .fab [hidden] { display: none !important; }
+
+/* ============ Logo + navigation upgrade ============ */
+.brand { gap: 12px; }
+.brand-logo { width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--line), 0 6px 14px -6px rgba(214, 0, 0, .45); flex: none; transition: transform .4s; }
+.brand:hover .brand-logo { transform: rotate(-8deg) scale(1.06); }
+.brand-name { display: grid; line-height: 1.1; }
+.brand-name b { font-size: 1.02rem; }
+.brand-name small { font-family: var(--font); font-weight: 500; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.hero-panel { position: relative; }
+.hero-seal { position: absolute; top: -52px; right: 22px; width: 104px; height: 104px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px var(--surface), 0 18px 34px -10px rgba(214, 0, 0, .5); animation: bob 6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(3deg); } }
+.panel-head { padding-right: 96px; }
+
+.foot-brand { display: flex; align-items: center; gap: 14px; }
+.foot-brand img { border-radius: 50%; background: #fff; }
+.foot-brand p { font-size: .8rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot-links a { font-weight: 500; transition: color .2s; }
+.foot-links a:hover { color: var(--red); }
+
+/* Mobile tab bar */
+.tabbar { display: none; }
+@media (max-width: 800px) {
+  body { padding-bottom: 76px; }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 1100; padding: 6px; border-radius: 26px; background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+  .tabbar a { display: grid; justify-items: center; gap: 2px; padding: 8px 2px 6px; border-radius: 18px; font-size: .68rem; font-weight: 600; color: var(--muted); transition: .2s; }
+  .tabbar a.active { color: var(--red); background: var(--red-soft); }
+  .tabbar .tab-call { color: #fff; background: linear-gradient(135deg, var(--red), var(--red-2)); }
+  .fab { bottom: 92px; right: 14px; }
+  .fab a, .fab button { width: 48px; height: 48px; }
+  .hero-seal { width: 84px; height: 84px; top: -42px; right: 16px; }
+  .panel-head { padding-right: 80px; }
+  .brand-name small { display: none; }
+}
+@media (max-width: 400px) { .brand-name b { font-size: .92rem; } }
+.hero-panel { padding-top: 62px; }
+.panel-head { padding-right: 0 !important; }
+@media (max-width: 800px) { .hero-panel { padding-top: 52px; } }

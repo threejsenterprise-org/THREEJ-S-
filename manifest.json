@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f6f7fb",
-  "theme_color": "#d60000",
+  "theme_color": "#e60000",
   "lang": "en",
   "categories": ["business", "productivity"],
   "icons": [

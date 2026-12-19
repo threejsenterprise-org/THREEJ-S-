@@ -124,7 +124,7 @@
   var themeMeta = $('#theme-color-meta');
   function setTheme(t) {
     root.dataset.theme = t;
-    if (themeMeta) themeMeta.content = t === 'dark' ? '#0a0a12' : '#d60000';
+    if (themeMeta) themeMeta.content = t === 'dark' ? '#0a0a12' : '#e60000';
     try { localStorage.setItem('theme', t); } catch (e) {}
   }
   setTheme(root.dataset.theme || 'light');
@@ -173,6 +173,20 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(secMap).forEach(function (id) { var el = document.getElementById(id); if (el) secObs.observe(el); });
+  }
+
+  // scroll-spy for the mobile tab bar
+  if ('IntersectionObserver' in window) {
+    var tabs = $$('#tabbar a[data-sec]');
+    var tabObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = en.target.id === 'process' || en.target.id === 'faq' ? null : en.target.id;
+        if (!id) return;
+        tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.sec === id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['top', 'services', 'checklist', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) tabObs.observe(el); });
   }
 
   // reveal on scroll

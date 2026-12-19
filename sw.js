@@ -1,7 +1,7 @@
 // Bump VERSION whenever you deploy changed files so users get the update.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'threejs-' + VERSION;
-const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo-96.png', 'icons/logo-192.png', 'icons/favicon-64.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
